@@ -1,0 +1,15 @@
+# Optional: Render "Blueprint" so the server deploys with one click from a GitHub repo.
+services:
+  - type: web
+    name: serene-server
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MESSAGE_TTL_DAYS
+        value: "30"
